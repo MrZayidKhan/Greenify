@@ -325,8 +325,8 @@
             <button type="submit">Schedule Pickup</button>
         </form>
         
-        <div id="confirmationMessage" class="confirmation-message">
-            Your pickup has been successfully scheduled! We will contact you soon.
+        <div id="confirmationMessage" class="confirmation-message" role="status">
+            Demo pickup request recorded on this page. No pickup has been booked.
         </div>
     </div>
 
@@ -344,7 +344,6 @@
             const address = document.getElementById('address').value;
             const date = document.getElementById('date').value;
             const time = document.getElementById('time').value;
-            const pin = document.getElementById('pin').value;
 
             if (name && email && phone && address && date && time) {
                 document.getElementById('confirmationMessage').style.display = 'block';
