@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" width="1000" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">Greenify</title>
+  <desc id="desc">A dynamic e-waste management prototype. A pulse connects three labeled points.</desc>
+  <style>
+    .pulse { offset-path: path('M 704 58 L 810 120 L 916 58'); animation: travel 4s ease-in-out infinite alternate; }
+    @keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect width="1000" height="230" rx="20" fill="#112B26"/>
+  <path d="M48 49h74" stroke="#9FF0A8" stroke-width="4" stroke-linecap="round"/>
+  <text x="48" y="113" fill="#FFF" font-family="system-ui,sans-serif" font-size="47" font-weight="750">Greenify</text>
+  <text x="50" y="155" fill="#9FF0A8" font-family="system-ui,sans-serif" font-size="21">A dynamic e-waste management prototype</text>
+  <path d="M704 58l106 62 106-62" fill="none" stroke="#9FF0A8" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="704" cy="58" r="8" fill="#112B26" stroke="#9FF0A8" stroke-width="2"/>
+  <text x="704" y="95" fill="#FFF" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Discover</text>
+  <circle cx="810" cy="120" r="8" fill="#112B26" stroke="#9FF0A8" stroke-width="2"/>
+  <text x="810" y="157" fill="#FFF" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Reuse</text>
+  <circle cx="916" cy="58" r="8" fill="#112B26" stroke="#9FF0A8" stroke-width="2"/>
+  <text x="916" y="95" fill="#FFF" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Recycle</text>
+  <circle class="pulse" r="5" fill="#9FF0A8"/>
+</svg>
