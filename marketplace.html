@@ -347,7 +347,7 @@
             <form id="postForm">
                 <input type="text" id="postTitle" placeholder="Item Title" required><br>
                 <textarea id="postDescription" rows="5" placeholder="Item Description" required></textarea><br>
-                <input type="number" id="postPrice" placeholder="Price" required><br>
+                <input type="number" id="postPrice" placeholder="Price" min="0" step="0.01" required><br>
                 <select id="postCategory" required>
                     <option value="">Select Category</option>
                     <option value="electronics">Electronics</option>
@@ -357,6 +357,7 @@
                 <input type="file" id="postImage" accept="image/*"><br><br>
                 <button type="submit">Post Item</button>
             </form>
+            <p id="postStatus" role="status"></p>
         </div>
     </div>
 
@@ -365,20 +366,51 @@
     </footer>
 
     <script>
-        document.getElementById('postForm').addEventListener('submit', function(event) {
+        const postForm = document.getElementById('postForm');
+        const postStatus = document.getElementById('postStatus');
+
+        postForm.addEventListener('submit', function(event) {
             event.preventDefault();
+            const title = document.getElementById('postTitle').value.trim();
+            const description = document.getElementById('postDescription').value.trim();
+            const price = document.getElementById('postPrice').valueAsNumber;
+            const category = document.getElementById('postCategory');
+            const imageFile = document.getElementById('postImage').files[0];
 
-            const title = document.getElementById('postTitle').value;
-            const description = document.getElementById('postDescription').value;
-            const price = document.getElementById('postPrice').value;
-            const category = document.getElementById('postCategory').value;
-
-            if (title && description && price && category) {
-                alert('Your post has been submitted!');
-                document.getElementById('postForm').reset();
-            } else {
-                alert('Please fill in all fields.');
+            if (!title || !description || !Number.isFinite(price) || price < 0 || !category.value) {
+                postStatus.textContent = 'Enter a title, description, valid price, and category.';
+                return;
             }
+
+            const item = document.createElement('article');
+            item.className = 'item';
+            const details = document.createElement('div');
+            const heading = document.createElement('h3');
+            const summary = document.createElement('p');
+            const metadata = document.createElement('p');
+            heading.textContent = title;
+            summary.textContent = description;
+            metadata.textContent = `Price: ${price.toFixed(2)} · ${category.selectedOptions[0].textContent}`;
+            details.append(heading, summary, metadata);
+            item.append(details);
+
+            if (imageFile && imageFile.type.startsWith('image/')) {
+                const preview = document.createElement('img');
+                const imageUrl = URL.createObjectURL(imageFile);
+                preview.width = 120;
+                preview.alt = 'Photo of ' + title;
+                preview.addEventListener('load', () => URL.revokeObjectURL(imageUrl), { once: true });
+                preview.addEventListener('error', () => {
+                    URL.revokeObjectURL(imageUrl);
+                    preview.remove();
+                }, { once: true });
+                preview.src = imageUrl;
+                item.append(preview);
+            }
+
+            document.querySelector('.post-form').before(item);
+            postForm.reset();
+            postStatus.textContent = 'Demo listing added for this page session.';
         });
     </script>
 </body>
