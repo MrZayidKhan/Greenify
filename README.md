@@ -25,4 +25,4 @@ The pages demonstrate local interactions. Pickup submissions and listings are si
 - Mohammad Hassan
 - Mohammad Muneeb
 - Mohammad Umair Z
-- Mohammad Zaid Khan
+- Mohammed Zayid Khan
