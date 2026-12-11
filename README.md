@@ -20,9 +20,6 @@ Download or clone this repository, then open [`index.html`](index.html) in a bro
 
 The pages demonstrate local interactions. Pickup submissions and listings are simulations that run in the browser.
 
-## Project team
+## Author
 
-- Mohammad Hassan
-- Mohammad Muneeb
-- Mohammad Umair Z
 - Mohammed Zayid Khan
